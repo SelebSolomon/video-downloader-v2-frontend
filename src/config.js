@@ -1,8 +1,3 @@
-// Detect if we're in development or production
-const isDevelopment = 
-  window.location.hostname === 'localhost' || 
-  window.location.hostname === '127.0.0.1';
+// src/config.js
 
-export const API_BASE_URL = isDevelopment 
-  ? 'http://localhost:3001'  // Local development
-  : '';  // Production: same origin
+export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
